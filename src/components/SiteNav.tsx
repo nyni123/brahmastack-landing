@@ -10,9 +10,22 @@ const NAV = [
   { href: "/about", label: "About Us" },
   { href: "/services", label: "Services" },
   { href: "/portfolio", label: "Portfolio" },
+  { href: "/#inhouse", label: "In-House" },
   { href: "/testimonials", label: "Testimonials" },
   { href: "/contact", label: "Contact" },
 ] as const;
+
+function navLinkIsActive(pathname: string, hash: string, href: string) {
+  if (href === "/") {
+    return pathname === "/" && hash === "";
+  }
+  if (href.includes("#")) {
+    const [pathPart, frag] = href.split("#");
+    const base = pathPart === "" ? "/" : pathPart;
+    return pathname === base && hash === `#${frag}`;
+  }
+  return pathname === href;
+}
 
 /**
  * Primary site navigation with active state and controlled mobile menu.
@@ -21,10 +34,19 @@ const NAV = [
 export function SiteNav() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hash, setHash] = useState("");
 
   /** Close the menu whenever the active route changes (e.g. after navigation). */
   useEffect(() => {
     setMenuOpen(false);
+  }, [pathname]);
+
+  /** Pathname omits the hash; track it for same-page sections (e.g. /#inhouse). */
+  useEffect(() => {
+    setHash(typeof window !== "undefined" ? window.location.hash : "");
+    const onHashChange = () => setHash(window.location.hash);
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
   }, [pathname]);
 
   return (
@@ -42,7 +64,9 @@ export function SiteNav() {
             <Link
               key={item.href}
               href={item.href}
-              className={pathname === item.href ? "nav-active" : undefined}
+              className={
+                navLinkIsActive(pathname, hash, item.href) ? "nav-active" : undefined
+              }
             >
               {item.label}
             </Link>
@@ -71,7 +95,9 @@ export function SiteNav() {
                 key={item.href}
                 href={item.href}
                 className={
-                  pathname === item.href ? "nav-mobile-link nav-active" : "nav-mobile-link"
+                  navLinkIsActive(pathname, hash, item.href)
+                    ? "nav-mobile-link nav-active"
+                    : "nav-mobile-link"
                 }
                 onClick={() => setMenuOpen(false)}
               >

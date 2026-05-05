@@ -17,12 +17,13 @@ export const metadata: Metadata = {
     absolute: "Brahma Stack | Web Development, Mobile Apps & SaaS | Jaipur, India",
   },
   description:
-    "Brahma Stack builds custom websites, mobile apps, SaaS platforms, and ecommerce stores for businesses worldwide. IT agency in Jaipur, India with 8+ years experience and 50+ delivered projects.",
+    "Jaipur IT company for websites, SaaS, CRM-style business software, and mobile apps—including in-house products like LunchPe. 8+ years · 50+ projects · clients worldwide.",
   keywords: [
     "web development company Jaipur India",
     "custom software development India",
     "mobile app development company India",
     "SaaS development Jaipur",
+    "CRM software development India",
     "ecommerce website development India",
     "IT agency Jaipur",
     "hire web developer India",
@@ -32,12 +33,35 @@ export const metadata: Metadata = {
     "software company Jaipur Rajasthan",
     "e-signature platform India",
     "DocuSign alternative India",
+    "LunchPe tiffin app",
+    "mobile app development SaaS India",
   ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: "Brahma Stack",
     title: "Brahma Stack | Web Development, Mobile Apps & SaaS | Jaipur, India",
     description:
-      "Custom websites, mobile apps, SaaS, and ecommerce from Jaipur India. 8+ years · 50+ projects · clients in USA, UK, Canada.",
-    url: "https://brahmastack.com",
+      "Websites, SaaS, CRM systems, and mobile apps from Jaipur—plus proven in-house platforms. 8+ years · 50+ projects · USA, UK, Canada & India.",
+    url: "/",
+    images: [
+      {
+        url: "/main-logo.png",
+        width: 512,
+        height: 512,
+        alt: "Brahma Stack Technologies logo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Brahma Stack | Web Development, Mobile Apps & SaaS | Jaipur, India",
+    description:
+      "Websites, SaaS, CRM, and mobile apps from Jaipur. 8+ years · 50+ projects · worldwide clients.",
+    images: ["/main-logo.png"],
   },
 };
 
@@ -51,10 +75,6 @@ export default function Home() {
             <span className="pill-dot" />
             IT Agency from Jaipur, India · 8+ Years
           </div>
-          <a href="#inhouse" className="hero-pill hero-pill--usp">
-            <span className="pill-dot pill-dot--orange" />
-            ⚡ We build our own tools — e-signature platform included
-          </a>
         </div>
         <h1 className="hero-h1">
           We Build <span className="o">Websites,</span>
@@ -63,9 +83,46 @@ export default function Home() {
           <br />
           <span className="o">For Your Business</span>
         </h1>
+        <div className="hero-capabilities">
+          <p className="hero-capabilities-label">What we build</p>
+          <ul className="hero-cap-list">
+            <li>
+              <a href="#svc-websites" className="hero-cap-chip">
+                <span className="hero-cap-ico" aria-hidden>
+                  🌐
+                </span>
+                Websites
+              </a>
+            </li>
+            <li>
+              <a href="#svc-saas" className="hero-cap-chip">
+                <span className="hero-cap-ico" aria-hidden>
+                  ☁️
+                </span>
+                SaaS
+              </a>
+            </li>
+            <li>
+              <a href="#work-mcw-crm" className="hero-cap-chip">
+                <span className="hero-cap-ico" aria-hidden>
+                  📊
+                </span>
+                CRM
+              </a>
+            </li>
+            <li>
+              <a href="#svc-mobile" className="hero-cap-chip">
+                <span className="hero-cap-ico" aria-hidden>
+                  📱
+                </span>
+                Mobile apps
+              </a>
+            </li>
+          </ul>
+        </div>
         <p className="hero-sub">
-          We turn your idea into a working digital product—whether you need a
-          website, a mobile app, or a SaaS platform, all in one place.
+          One partner for marketing sites, custom SaaS, CRM-style business
+          software, and native mobile apps—from first sketch to launch.
         </p>
         <div className="hero-ctas">
           <Link href="/contact" className="cta-main">
@@ -103,12 +160,12 @@ export default function Home() {
           <span className="sec-label">What We Do</span>
           <h2 className="sec-title">What We Build For You</h2>
           <p className="sec-desc">
-            From a simple business website to a full SaaS product—we tailor
-            everything to what you need.
+            Websites, mobile apps, SaaS, ecommerce, and CRM-style business
+            software—tailored to how you work.
           </p>
         </div>
         <div className="services-grid">
-          <Link href="/contact" className="svc svc-link reveal">
+          <Link href="/contact" id="svc-websites" className="svc svc-link reveal">
             <div className="svc-icon">🌐</div>
             <div className="svc-title">Website Development</div>
             <p className="svc-body">
@@ -122,7 +179,7 @@ export default function Home() {
               <span className="tag">Angular</span>
             </div>
           </Link>
-          <Link href="/contact" className="svc svc-link reveal">
+          <Link href="/contact" id="svc-mobile" className="svc svc-link reveal">
             <div className="svc-icon">📱</div>
             <div className="svc-title">Mobile App</div>
             <p className="svc-body">
@@ -148,7 +205,7 @@ export default function Home() {
               <span className="tag">Custom</span>
             </div>
           </Link>
-          <Link href="/contact" className="svc svc-link reveal">
+          <Link href="/contact" id="svc-saas" className="svc svc-link reveal">
             <div className="svc-icon">☁️</div>
             <div className="svc-title">SaaS Platform</div>
             <p className="svc-body">
@@ -328,6 +385,7 @@ export default function Home() {
           {FEATURED_PROJECTS.map((p) => (
             <a
               key={p.name}
+              id={p.name === "My Client Wave" ? "work-mcw-crm" : undefined}
               href={p.url}
               target="_blank"
               rel="noopener noreferrer"
@@ -353,52 +411,149 @@ export default function Home() {
 
       {/* ── IN-HOUSE PRODUCT SHOWCASE ── */}
       <section id="inhouse" className="inhouse-section">
-        <div className="inhouse-inner">
-          <div className="inhouse-content">
+        <div className="inhouse-spotlight-bg" aria-hidden />
+        <div className="inhouse-wrap">
+          <div className="inhouse-intro">
+            <p className="inhouse-kicker">In-house platforms, web &amp; mobile</p>
             <span className="sec-label">Built In-House</span>
             <h2 className="inhouse-h2">
               We build our own <span className="o">production tools</span> too
             </h2>
-            <p className="inhouse-desc">
-              Our team developed a custom e-signature and document workflow
-              platform — similar to DocuSign — from the ground up. It powers
-              real client contracts inside{" "}
+            <p className="inhouse-lead">
+              Alongside client work we ship real products—custom document signing,
+              the{" "}
               <a
-                href="https://myclientwave.com/"
+                href="https://lunchpe.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inhouse-mcw-link"
               >
-                My Client Wave
+                LunchPe
               </a>{" "}
-              and is available for integration into any project we build for you.
+              mobile &amp; web platform for tiffin businesses, and internal tooling
+              we reuse on deliveries.
             </p>
-            <ul className="inhouse-features">
-              <li>✦ Send, sign, and manage documents digitally</li>
-              <li>✦ Real-time status tracking &amp; audit trail</li>
-              <li>✦ Multi-party signing with role-based access</li>
-              <li>✦ White-label ready for your brand</li>
-            </ul>
-            <Link href="/contact" className="inhouse-cta">
-              Integrate this into your project →
-            </Link>
           </div>
-          <div className="inhouse-visual">
-            <div className="inhouse-video-wrap">
-              <video
-                className="inhouse-video"
-                autoPlay
-                muted
-                loop
-                playsInline
-                aria-label="E-signature tool demo"
-              >
-                <source src="/signing-tool-demo.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <div className="inhouse-badge">
-              <span>⚡</span> Live in production · Used by real clients
-            </div>
+
+          <div className="inhouse-cards">
+            <article className="inhouse-card">
+              <div className="inhouse-content">
+                <h3 className="inhouse-card-h3">
+                  E-signature &amp; document workflow
+                </h3>
+                <p className="inhouse-desc">
+                  Our team developed a custom e-signature and document workflow
+                  platform — similar to DocuSign — from the ground up. It powers
+                  real client contracts inside{" "}
+                  <a
+                    href="https://myclientwave.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inhouse-mcw-link"
+                  >
+                    My Client Wave
+                  </a>{" "}
+                  and is available for integration into any project we build for you.
+                </p>
+                <ul className="inhouse-features">
+                  <li>✦ Send, sign, and manage documents digitally</li>
+                  <li>✦ Real-time status tracking &amp; audit trail</li>
+                  <li>✦ Multi-party signing with role-based access</li>
+                  <li>✦ White-label ready for your brand</li>
+                </ul>
+                <Link href="/contact" className="inhouse-cta">
+                  Integrate this into your project →
+                </Link>
+              </div>
+              <div className="inhouse-visual">
+                <div className="inhouse-video-wrap">
+                  <video
+                    className="inhouse-video"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    aria-label="E-signature tool demo"
+                  >
+                    <source src="/signing-tool-demo.mp4" type="video/mp4" />
+                  </video>
+                </div>
+                <div className="inhouse-badge">
+                  <span>⚡</span> Live in production · Used by real clients
+                </div>
+              </div>
+            </article>
+
+            <article className="inhouse-card">
+              <div className="inhouse-content">
+                <h3 className="inhouse-card-h3">
+                  LunchPe · tiffin business platform
+                </h3>
+                <p className="inhouse-tagline">
+                  Mobile-first SaaS for Indian tiffin vendors—orders, subscriptions,
+                  payments, and deliveries in one place.
+                </p>
+                <p className="inhouse-desc">
+                  We designed and shipped{" "}
+                  <a
+                    href="https://lunchpe.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inhouse-mcw-link"
+                  >
+                    LunchPe
+                  </a>{" "}
+                  end-to-end: vendor &amp; customer Android apps, marketing site,
+                  and the operational dashboards teams run every day. It proves how
+                  we take a domain-specific idea from concept to production app
+                  store releases—not only client websites and backends.
+                </p>
+                <ul className="inhouse-features">
+                  <li>✦ Vendor &amp; customer mobile apps (Android)</li>
+                  <li>✦ Orders, meal plans, subscriptions &amp; UPI-friendly payments</li>
+                  <li>✦ Delivery workflow &amp; customer CRM tailored for tiffin ops</li>
+                  <li>✦ Public product site &amp; onboarding at lunchpe.com</li>
+                </ul>
+                <div className="inhouse-cta-row">
+                  <a
+                    href="https://lunchpe.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inhouse-cta"
+                  >
+                    Visit LunchPe →
+                  </a>
+                  <Link
+                    href="/contact"
+                    className="inhouse-cta inhouse-cta--secondary"
+                  >
+                    Build a mobile app with us →
+                  </Link>
+                </div>
+              </div>
+              <div className="inhouse-visual">
+                <div className="inhouse-video-wrap">
+                  <Image
+                    src="/lunchpe/lunchpe.png"
+                    alt="LunchPe — tiffin vendor app and dashboard"
+                    fill
+                    className="inhouse-lunchpe-img"
+                    sizes="(max-width: 860px) 95vw, min(560px, 50vw)"
+                  />
+                </div>
+                <div className="inhouse-badge">
+                  <span>📱</span> Live product ·{" "}
+                  <a
+                    href="https://lunchpe.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inhouse-badge-link"
+                  >
+                    lunchpe.com
+                  </a>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>

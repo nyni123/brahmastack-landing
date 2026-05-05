@@ -52,6 +52,9 @@ export const metadata: Metadata = {
     "web development Rajasthan",
     "full stack developer India",
     "e-signature platform India",
+    "CRM software development India",
+    "LunchPe tiffin management",
+    "in-house SaaS products India",
   ],
   authors: [{ name: "Brahma Stack Technologies", url: SITE_URL }],
   creator: "Brahma Stack Technologies",
@@ -79,7 +82,7 @@ export const metadata: Metadata = {
     ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Brahma Stack | Web Development, Apps & SaaS | Jaipur, India",
     description:
       "Custom websites, mobile apps, SaaS platforms, ecommerce, and AI automation from Jaipur, India.",
@@ -88,48 +91,73 @@ export const metadata: Metadata = {
 };
 
 /**
- * JSON-LD structured data — helps Google understand the business.
+ * JSON-LD — ProfessionalService + WebSite for richer search understanding.
  */
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "Brahma Stack Technologies",
-  alternateName: "BrahmaStack",
-  url: SITE_URL,
-  logo: `${SITE_URL}/main-logo.png`,
-  image: `${SITE_URL}/main-logo.png`,
-  description:
-    "IT company in Jaipur, India specialising in web development, mobile apps, SaaS, ecommerce, API integration, and AI automation.",
-  telephone: "+918107687699",
-  email: "contact@brahmastack.com",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Jaipur",
-    addressRegion: "Rajasthan",
-    addressCountry: "IN",
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: "Brahma Stack Technologies",
+    alternateName: "BrahmaStack",
+    url: SITE_URL,
+    logo: `${SITE_URL}/main-logo.png`,
+    image: `${SITE_URL}/main-logo.png`,
+    description:
+      "IT company in Jaipur, India specialising in web development, mobile apps, SaaS, CRM-style business software, ecommerce, API integration, AI automation, and in-house products.",
+    telephone: "+918107687699",
+    email: "contact@brahmastack.com",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Jaipur",
+      addressRegion: "Rajasthan",
+      addressCountry: "IN",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: "26.9124",
+      longitude: "75.7873",
+    },
+    areaServed: ["India", "United States", "United Kingdom", "Canada", "Worldwide"],
+    serviceType: [
+      "Web Development",
+      "Mobile App Development",
+      "SaaS Development",
+      "CRM Software Development",
+      "Ecommerce Development",
+      "API Integration",
+      "AI Automation",
+      "WordPress Development",
+      "Laravel Development",
+    ],
+    knowsAbout: [
+      "Custom software development",
+      "SaaS platforms",
+      "Mobile applications",
+      "E-signature and document workflows",
+      "Tiffin and subscription business software",
+    ],
+    foundingDate: "2016",
+    numberOfEmployees: { "@type": "QuantitativeValue", value: "10" },
+    sameAs: [
+      "https://www.linkedin.com/company/brahmastack-technologies/",
+    ],
   },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: "26.9124",
-    longitude: "75.7873",
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Brahma Stack",
+    url: SITE_URL,
+    description:
+      "Brahma Stack — custom websites, mobile apps, SaaS, and CRM solutions from Jaipur, India.",
+    publisher: {
+      "@type": "Organization",
+      name: "Brahma Stack Technologies",
+      url: SITE_URL,
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/main-logo.png` },
+    },
+    inLanguage: "en-US",
   },
-  areaServed: ["India", "United States", "United Kingdom", "Canada", "Worldwide"],
-  serviceType: [
-    "Web Development",
-    "Mobile App Development",
-    "SaaS Development",
-    "Ecommerce Development",
-    "API Integration",
-    "AI Automation",
-    "WordPress Development",
-    "Laravel Development",
-  ],
-  foundingDate: "2016",
-  numberOfEmployees: { "@type": "QuantitativeValue", value: "10" },
-  sameAs: [
-    "https://www.linkedin.com/company/brahmastack-technologies/",
-  ],
-};
+];
 
 export default function RootLayout({
   children,

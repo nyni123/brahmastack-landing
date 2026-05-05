@@ -19,6 +19,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Fixed nav is 64px; keeps in-page hash targets visible below the bar */
+  scroll-padding-top: 72px;
 }
 
 body {
@@ -31,7 +33,7 @@ body {
 /* ── NAV ── */
 nav {
   position: fixed;
-  top: 42px;
+  top: 0;
   left: 0;
   right: 0;
   z-index: 100;
@@ -240,109 +242,6 @@ details[open] .nav-mobile-summary {
   }
 }
 
-/* ── ANNOUNCEMENT BAR ── */
-.announce-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 101;
-  background: linear-gradient(90deg, #1a1200, #1f1500, #1a1200);
-  border-bottom: 1px solid rgba(245,166,35,0.25);
-  padding: 10px 5%;
-  /* Fixed height ensures nav top:42px always aligns correctly across all viewports */
-  height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: nowrap;
-  text-align: center;
-}
-
-.announce-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--orange);
-  flex-shrink: 0;
-  animation: announce-pulse 2s ease-in-out infinite;
-}
-
-@keyframes announce-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50%       { opacity: 0.45; transform: scale(0.8); }
-}
-
-.announce-text {
-  font-size: 0.9rem;
-  color: rgba(255,255,255,0.7);
-  line-height: 1.5;
-}
-
-/* Mobile text hidden by default; desktop text shown */
-.announce-text--mobile { display: none; }
-.announce-text--desktop { display: inline; }
-
-.announce-highlight {
-  color: #fff;
-  font-weight: 800;
-  font-size: 0.92rem;
-  letter-spacing: 0.01em;
-}
-
-.announce-badge {
-  display: inline-block;
-  background: var(--orange);
-  color: #0c0c0c;
-  font-weight: 700;
-  font-size: 0.75rem;
-  padding: 2px 8px;
-  border-radius: 100px;
-  vertical-align: middle;
-  margin: 0 2px;
-  letter-spacing: 0.02em;
-}
-
-.announce-link {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--orange);
-  text-decoration: none;
-  white-space: nowrap;
-  border: 1px solid rgba(245,166,35,0.4);
-  border-radius: 100px;
-  padding: 4px 14px;
-  transition: background 0.2s;
-  flex-shrink: 0;
-}
-
-.announce-link:hover {
-  background: rgba(245,166,35,0.15);
-}
-
-/* At tablet/mobile widths switch to compact text to prevent the bar from
-   ever growing taller than the fixed 42px height and misaligning the nav */
-@media (max-width: 900px) {
-  .announce-bar {
-    gap: 8px;
-    padding: 0 4%;
-    justify-content: space-between;
-  }
-  .announce-dot { display: none; }
-  .announce-text--desktop { display: none; }
-  .announce-text--mobile { display: inline; }
-}
-
-/* Further font-size tuning on small phones */
-@media (max-width: 560px) {
-  .announce-bar { gap: 6px; padding: 0 3%; }
-  .announce-text { font-size: 0.78rem; }
-  .announce-highlight { font-size: 0.8rem; }
-  .announce-badge { font-size: 0.66rem; padding: 2px 6px; }
-  .announce-link { font-size: 0.74rem; padding: 4px 9px; flex-shrink: 0; }
-}
-
 /* Inner pages (about, services, etc.) */
 .page-inner {
   padding: 100px 6% 80px;
@@ -428,7 +327,7 @@ details[open] .nav-mobile-summary {
   border-radius: 14px;
   padding: 28px 24px;
   margin-bottom: 16px;
-  scroll-margin-top: 88px;
+  scroll-margin-top: 72px;
 }
 
 .service-detail h2 {
@@ -466,7 +365,7 @@ details[open] .nav-mobile-summary {
   position: relative;
   max-width: 740px;
   margin: 0 auto;
-  padding: 122px 6% 56px;
+  padding: 80px 6% 56px;
   text-align: center;
 }
 
@@ -770,7 +669,7 @@ details[open] .nav-mobile-summary {
   position: relative;
   max-width: 760px;
   margin: 0 auto;
-  padding: 132px 6% 72px;
+  padding: 90px 6% 72px;
   text-align: center;
 }
 
@@ -1035,7 +934,7 @@ details[open] .nav-mobile-summary {
   position: relative;
   max-width: 740px;
   margin: 0 auto;
-  padding: 130px 6% 64px;
+  padding: 88px 6% 64px;
   text-align: center;
 }
 
@@ -1457,7 +1356,7 @@ details[open] .nav-mobile-summary {
   position: relative;
   max-width: 760px;
   margin: 0 auto;
-  padding: 130px 6% 64px;
+  padding: 88px 6% 64px;
   text-align: center;
 }
 
@@ -1700,16 +1599,16 @@ details[open] .nav-mobile-summary {
   padding-top: 0;
 }
 
-/* Standalone /contact page: first element must clear the fixed header
-   (42px announce bar + 64px nav = 106px). Combined ID+class beats #contact alone. */
+/* Standalone /contact page: first element must clear the fixed 64px nav.
+   Combined ID+class beats #contact alone. */
 .page-contact-wrapper #contact {
-  padding-top: 110px;
+  padding-top: 68px;
   padding-bottom: 56px;
 }
 
 @media (max-width: 580px) {
   .page-contact-wrapper #contact {
-    padding-top: 110px;
+    padding-top: 68px;
     padding-bottom: 40px;
   }
 }
@@ -1742,13 +1641,12 @@ button.fsubmit:disabled {
 /* ── HERO ── */
 #hero {
   min-height: 100vh;
-  padding-top: 106px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 100px 6% 60px;
+  padding: 72px 6% 60px;
   position: relative;
   overflow: hidden;
 }
@@ -1791,22 +1689,6 @@ button.fsubmit:disabled {
   text-decoration: none;
 }
 
-.hero-pill--usp {
-  background: rgba(245,166,35,0.12);
-  border-color: rgba(245,166,35,0.4);
-  transition: background 0.2s, transform 0.2s;
-}
-
-.hero-pill--usp:hover {
-  background: rgba(245,166,35,0.2);
-  transform: translateY(-1px);
-}
-
-.pill-dot--orange {
-  background: var(--orange);
-  animation: pulse 2s infinite;
-}
-
 .pill-dot {
   width: 9px;
   height: 9px;
@@ -1843,6 +1725,78 @@ button.fsubmit:disabled {
 
 .hero-h1 .dim {
   color: rgba(245, 240, 232, 0.35);
+}
+
+/* At-a-glance capability chips: answers “do they do X?” in ~2 seconds */
+.hero-capabilities {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: fadeUp 0.5s 0.06s ease both;
+}
+
+.hero-capabilities-label {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(245, 166, 35, 0.95);
+}
+
+.hero-cap-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.hero-cap-list li {
+  margin: 0;
+  padding: 0;
+}
+
+.hero-cap-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 100px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--white);
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    transform 0.2s;
+}
+
+.hero-cap-chip:hover {
+  border-color: rgba(245, 166, 35, 0.5);
+  background: rgba(245, 166, 35, 0.09);
+  transform: translateY(-2px);
+}
+
+.hero-cap-ico {
+  font-size: 1.02rem;
+  line-height: 1;
+}
+
+#svc-websites,
+#svc-mobile,
+#svc-saas,
+#work-mcw-crm {
+  scroll-margin-top: 88px;
 }
 
 .hero-sub {
@@ -2300,27 +2254,64 @@ button.fsubmit:disabled {
   font-weight: 700;
 }
 
-/* ── IN-HOUSE PRODUCT ── */
+/* ── IN-HOUSE PRODUCT (flagship spotlight) ── */
 .inhouse-section {
+  position: relative;
+  overflow: hidden;
   background: var(--dark);
-  border-top: 1px solid rgba(255,255,255,0.07);
-  border-bottom: 1px solid rgba(255,255,255,0.07);
+  border-top: 1px solid rgba(245, 166, 35, 0.22);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   padding: 96px 6%;
 }
 
-.inhouse-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px;
-  align-items: center;
+/* Warm glow — reads as “featured” without fighting the dark UI */
+.inhouse-spotlight-bg {
+  position: absolute;
+  top: -35%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(120vw, 960px);
+  height: min(55vh, 520px);
+  background: radial-gradient(
+    ellipse 70% 60% at 50% 0%,
+    rgba(245, 166, 35, 0.16) 0%,
+    rgba(245, 166, 35, 0.04) 45%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
 }
 
-.inhouse-content {
+.inhouse-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.inhouse-intro {
+  margin-bottom: clamp(36px, 5vw, 52px);
   display: flex;
   flex-direction: column;
   gap: 20px;
+  max-width: 720px;
+}
+
+.inhouse-kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orange);
+  opacity: 0.95;
+}
+
+.inhouse-lead {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--gray);
+  line-height: 1.75;
 }
 
 .inhouse-h2 {
@@ -2330,6 +2321,52 @@ button.fsubmit:disabled {
   line-height: 1.15;
   color: var(--white);
   text-wrap: balance;
+  margin: 0;
+}
+
+.inhouse-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.inhouse-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+  padding: clamp(36px, 5vw, 52px);
+  background: rgba(12, 12, 12, 0.65);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(245, 166, 35, 0.2);
+  border-radius: 22px;
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.inhouse-card-h3 {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  color: var(--white);
+}
+
+.inhouse-tagline {
+  margin: -8px 0 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.inhouse-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .inhouse-desc {
@@ -2355,7 +2392,7 @@ button.fsubmit:disabled {
 
 .inhouse-features li {
   font-size: 0.9rem;
-  color: rgba(255,255,255,0.75);
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .inhouse-cta {
@@ -2368,12 +2405,35 @@ button.fsubmit:disabled {
   border-radius: 8px;
   text-decoration: none;
   align-self: flex-start;
-  transition: opacity 0.2s, transform 0.2s;
+  transition: opacity 0.2s, transform 0.2s, background 0.2s, border-color 0.2s;
 }
 
 .inhouse-cta:hover {
   opacity: 0.88;
   transform: translateY(-2px);
+}
+
+.inhouse-cta--secondary {
+  background: transparent;
+  color: var(--orange);
+  border: 2px solid rgba(245, 166, 35, 0.5);
+}
+
+.inhouse-cta--secondary:hover {
+  opacity: 1;
+  background: rgba(245, 166, 35, 0.08);
+  border-color: rgba(245, 166, 35, 0.75);
+}
+
+.inhouse-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-self: flex-start;
+}
+
+.inhouse-cta-row .inhouse-cta {
+  align-self: auto;
 }
 
 .inhouse-visual {
@@ -2386,9 +2446,22 @@ button.fsubmit:disabled {
   position: relative;
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid rgba(245, 166, 35, 0.22);
   background: var(--card);
   aspect-ratio: 16/10;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 0 100px rgba(245, 166, 35, 0.07);
+}
+
+/* LunchPe hero image uses same .inhouse-video-wrap frame as e-signature video */
+.inhouse-lunchpe-img {
+  /* Portrait screenshots in a 16:10 box: cover fills the frame (like the video)
+     so UI isn’t shrunken with huge letterboxing; top keeps status/header visible */
+  object-fit: cover;
+  object-position: top center;
+  background: #0a0a0a;
 }
 
 .inhouse-video {
@@ -2421,8 +2494,8 @@ button.fsubmit:disabled {
 .inhouse-play-icon {
   width: 52px;
   height: 52px;
-  background: rgba(245,166,35,0.15);
-  border: 1px solid rgba(245,166,35,0.3);
+  background: rgba(245, 166, 35, 0.15);
+  border: 1px solid rgba(245, 166, 35, 0.3);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -2433,27 +2506,42 @@ button.fsubmit:disabled {
 
 .inhouse-badge {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  background: rgba(245,166,35,0.08);
-  border: 1px solid rgba(245,166,35,0.2);
+  background: rgba(245, 166, 35, 0.12);
+  border: 1px solid rgba(245, 166, 35, 0.35);
   border-radius: 100px;
   padding: 8px 18px;
   font-size: 0.8rem;
+  font-weight: 700;
   color: var(--orange);
   align-self: flex-start;
+  box-shadow: 0 0 24px rgba(245, 166, 35, 0.12);
+}
+
+.inhouse-badge-link {
+  color: var(--orange);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 800;
+}
+
+.inhouse-badge-link:hover {
+  opacity: 0.9;
 }
 
 @media (max-width: 860px) {
-  .inhouse-inner {
+  .inhouse-card {
     grid-template-columns: 1fr;
     gap: 40px;
+    padding: clamp(28px, 5vw, 40px);
   }
 }
 
 /* ── CONTACT ── */
 #contact {
-  padding: 100px 6%;
+  padding: 72px 6%;
   background: var(--dark);
 }
 
@@ -2838,8 +2926,8 @@ button.fsubmit:disabled {
     font-size: 0.8rem;
   }
 
-  /* ── Home hero: account for fixed header (42px bar + 64px nav = 106px) ── */
-  #hero { padding: 116px 5% 52px; min-height: 100svh; }
+  /* ── Home hero: account for fixed 64px nav ── */
+  #hero { padding: 74px 5% 52px; min-height: 100svh; }
 
   /* ── Home sections: reduce excess vertical whitespace ── */
   #what, #how, #why, #work { padding: 56px 5%; }
@@ -2848,10 +2936,10 @@ button.fsubmit:disabled {
   #contact { padding: 56px 5%; }
 
   /* ── Inner-page hero headers: tight but safe padding above fixed header ── */
-  .sp2-header-inner { padding: 112px 5% 40px; }
-  .ab-hero-inner    { padding: 112px 5% 48px; }
-  .pf-header-inner  { padding: 112px 5% 40px; }
-  .tm-hero-inner    { padding: 112px 5% 40px; }
+  .sp2-header-inner { padding: 70px 5% 40px; }
+  .ab-hero-inner    { padding: 70px 5% 48px; }
+  .pf-header-inner  { padding: 70px 5% 40px; }
+  .tm-hero-inner    { padding: 70px 5% 40px; }
 
   .services-grid,
   .why-grid,
@@ -2877,6 +2965,15 @@ button.fsubmit:disabled {
 
   .hero-h1 {
     letter-spacing: -1px;
+  }
+
+  .hero-cap-chip {
+    padding: 9px 14px;
+    font-size: 0.82rem;
+  }
+
+  .hero-cap-ico {
+    font-size: 0.95rem;
   }
 
   /* Steps grid stacked on small phones */
