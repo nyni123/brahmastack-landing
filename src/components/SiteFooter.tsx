@@ -26,6 +26,7 @@ export function SiteFooter() {
         <Link href="/portfolio">Portfolio</Link>
         <Link href="/testimonials">Testimonials</Link>
         <Link href="/contact">Contact Us</Link>
+        <Link href="/privacy">Privacy Policy</Link>
       </div>
 
       <div className="foot-col">
@@ -45,6 +46,11 @@ export function SiteFooter() {
 
       <div className="foot-bottom">
         <div className="foot-copy">© 2025 BrahmaStack Technologies · Jaipur, India</div>
+        {/* Legal links so the privacy policy is reachable from every page. @author Cursor */}
+        <div className="foot-links">
+          <Link href="/privacy">Privacy Policy</Link>
+          <Link href="/terms">Terms</Link>
+        </div>
       </div>
     </footer>
   );
